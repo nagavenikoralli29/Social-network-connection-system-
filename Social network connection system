@@ -1,0 +1,48 @@
+#include <stdio.h>
+
+#define MAX 10
+
+int graph[MAX][MAX];
+int users = 5;
+
+// Add connection between two users
+void addConnection(int u, int v)
+{
+    graph[u][v] = 1;
+    graph[v][u] = 1;
+}
+
+// Display connections
+void displayConnections()
+{
+    int i, j;
+
+    printf("\nSocial Network Connections:\n");
+
+    for (i = 0; i < users; i++)
+    {
+        printf("User %d is connected to: ", i);
+
+        for (j = 0; j < users; j++)
+        {
+            if (graph[i][j] == 1)
+                printf("%d ", j);
+        }
+
+        printf("\n");
+    }
+}
+
+// Main function
+int main()
+{
+    addConnection(0, 1);
+    addConnection(0, 2);
+    addConnection(1, 3);
+    addConnection(2, 3);
+    addConnection(3, 4);
+
+    displayConnections();
+
+    return 0;
+}
